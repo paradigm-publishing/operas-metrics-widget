@@ -1,3 +1,9 @@
+## [2.0.7](https://github.com/paradigm-publishing/operas-metrics-widget/compare/v2.0.6...v2.0.7) (2026-12-04)
+
+### Bug Fixes
+
+* use the host app's DOMPurify in the npm build ([#7](https://github.com/paradigm-publishing/operas-metrics-widget/issues/7)) ([b4557a6](https://github.com/paradigm-publishing/operas-metrics-widget/commit/b4557a682b5623039ec5ef6804b7c9c7cbe832e8))
+
 ## [2.0.6](https://github.com/paradigm-publishing/operas-metrics-widget/compare/v2.0.5...v2.0.6) (2026-10-21)
 
 ### Bug Fixes
