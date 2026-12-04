@@ -9,6 +9,7 @@ const source = await readFile(esmUrl, 'utf8');
 for (const needle of [
   'from "react";',
   'from "react/jsx-runtime"',
+  'from "dompurify"',
   'import("chart.js/auto")',
   'import("twitter-widgets")'
 ]) {
