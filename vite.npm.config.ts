@@ -25,7 +25,13 @@ export default defineConfig({
       cssFileName: 'widget'
     },
     rollupOptions: {
-      external: [/^react(\/.*)?$/, /^react-dom(\/.*)?$/, ...BROWSER_ONLY],
+      // dompurify stays external so the host app's patched copy is the one that runs.
+      external: [
+        /^react(\/.*)?$/,
+        /^react-dom(\/.*)?$/,
+        'dompurify',
+        ...BROWSER_ONLY
+      ],
       output: {
         assetFileNames: assetInfo =>
           assetInfo.names?.[0]?.endsWith('.css')
