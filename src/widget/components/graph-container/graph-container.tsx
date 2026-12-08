@@ -114,6 +114,7 @@ export const GraphContainer = (props: GraphContainerProps) => {
   // can pan it (axe: scrollable-region-focusable). Add tabIndex only
   // when the container actually scrolls.
   const overflowY = graphDefaults[graph.type].overflowY;
+  const selfSized = graphDefaults[graph.type].selfSized;
   const isScrollable = overflowY === 'auto' || overflowY === 'scroll';
 
   // When the wrapper is focusable, give it a label so screen readers
@@ -134,11 +135,14 @@ export const GraphContainer = (props: GraphContainerProps) => {
       className={cx(styles['graph-container'], graph.id, graph.options?.class)}
       style={{
         width: `${graph.options?.width || config.options.default_graph_width}%`,
-        height: state.componentData.hasData
-          ? graph.options?.height || graphDefaults[graph.type].height
-          : undefined, // no data, so don't set a height
-        maxHeight:
-          graph.options?.maxHeight || graphDefaults[graph.type].maxHeight
+        // no data, or the graph sizes its own drawing area, so don't set a height
+        height:
+          state.componentData.hasData && !selfSized
+            ? graph.options?.height || graphDefaults[graph.type].height
+            : undefined,
+        maxHeight: selfSized
+          ? undefined
+          : graph.options?.maxHeight || graphDefaults[graph.type].maxHeight
       }}
     >
       {graph.title && <GraphTitle>{graph.title}</GraphTitle>}

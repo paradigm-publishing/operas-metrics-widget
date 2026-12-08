@@ -1,29 +1,30 @@
 .country-table {
-  margin: 0;
-  padding: 0 1.25em 0 0;
-  border-bottom: 0.1em solid #c3c3c3;
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+
+  th,
+  td {
+    padding: 0.85em 1.25em 0.85em 0;
+    border-block-end: 0.1em solid #c3c3c3;
+  }
+
+  thead th {
+    position: sticky;
+    inset-block-start: 0;
+    padding-block-start: 0;
+    background-color: #fff;
+    font-weight: 600;
+  }
 }
 
-.country-table-item {
-  gap: 1em;
-  padding: 0.85em 0;
-  display: flex;
-  border-bottom: 0.1em solid #c3c3c3;
-
-  &:first-of-type {
-    padding-top: 0;
-  }
-  &:last-of-type {
-    border-bottom: 0;
-  }
-}
-
-.country-table-item-key {
-  flex: 1;
+.country-table-key {
+  text-align: start;
+  font-weight: normal;
   text-transform: capitalize;
 }
 
-.country-table-item-value {
-  flex-shrink: 0;
-  text-align: right;
+.country-table-value {
+  text-align: end;
+  white-space: nowrap;
 }

@@ -1,0 +1,55 @@
+.line-graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25em 0.5em;
+  margin: 0 0 0.5em;
+  padding: 0;
+  list-style: none;
+  font-size: smaller;
+}
+
+.line-graph-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  border: 1px solid transparent;
+  border-radius: 0.4em;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  padding: 0.2em 0.5em;
+  cursor: pointer;
+  text-align: start;
+
+  &:hover {
+    background-color: var(--color-primary-light, #edf0fb);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary-dark, #506bd3);
+    outline-offset: 1px;
+  }
+}
+
+// A hidden series keeps its name but loses its colour, and is struck
+// through, so its state doesn't rely on colour either.
+.line-graph-legend-item-hidden {
+  color: #5f6368;
+  text-decoration: line-through;
+}
+
+.line-graph-legend-swatch {
+  flex-shrink: 0;
+  inline-size: 0.9em;
+  block-size: 0.9em;
+  border-radius: 2px;
+  box-sizing: border-box;
+  border: 1px solid #5f6368;
+  // Keep the series colour in forced colours, so it still matches the line
+  forced-color-adjust: none;
+
+  .line-graph-legend-item:not(.line-graph-legend-item-hidden) & {
+    border: 0;
+  }
+}

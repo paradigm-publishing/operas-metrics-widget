@@ -5,9 +5,17 @@
   },
   "graphs": {
     "empty": "No data available",
+    "data_table": {
+      "show": "Show data table",
+      "hide": "Hide data table"
+    },
     "line_graph": {
       "date_label": "Date",
-      "total_label": "Total"
+      "total_label": "Total",
+      "keyboard_hint": "Use the left and right arrow keys to move between dates",
+      "chart_label": "Line graph",
+      "table_label": "Data table",
+      "legend_label": "Series"
     },
     "hypothesis": {
       "title": "Hypothesis",
@@ -18,12 +26,15 @@
     },
     "country_table": {
       "unknown": "Unknown",
-      "region_label": "Country breakdown"
+      "region_label": "Country breakdown",
+      "country_label": "Country",
+      "value_label": "Value"
     },
     "world_map": {
       "country_label": "Country",
       "value_label": "Value",
-      "total_label": "Total"
+      "total_label": "Total",
+      "table_label": "Country breakdown"
     },
     "tweets": {
       "load_more": "More tweets",

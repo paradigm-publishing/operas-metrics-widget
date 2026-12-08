@@ -1,6 +1,19 @@
+.line-graph-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
 .line-graph-container {
   position: relative;
-  height: 100%;
+}
+
+.line-graph {
+  border-radius: 4px;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary-dark, #506bd3);
+    outline-offset: 2px;
+  }
 }
 
 .line-graph-tooltip {
@@ -56,10 +69,19 @@
 }
 
 .line-graph-tooltip-swatch {
-  inline-size: 0.7em;
-  block-size: 0.7em;
+  inline-size: 0.9em;
+  block-size: 0.9em;
   border-radius: 2px;
   display: inline-block;
+  // Keep the series colour in forced colours, so it still matches the line
+  forced-color-adjust: none;
+}
+
+.line-graph-tooltip-hint {
+  border-block-start: 1px solid #e5e7eb;
+  padding-block-start: 0.4em;
+  color: #5f6368;
+  white-space: normal;
 }
 
 .line-graph-tooltip-label {

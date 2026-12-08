@@ -1,5 +1,6 @@
-import { GraphEmptyMessage } from '@/components/common';
+import { DataTableDisclosure, GraphEmptyMessage } from '@/components/common';
 import { graphDefaults, useConfig } from '@/config';
+import { useIntl } from '@/i18n';
 import type { WorldMap as IWorldMap } from '@/types';
 import { formatNumber, getWidgetStyle } from '@/utils';
 import { geoMercator, geoPath } from 'd3-geo';
@@ -17,6 +18,11 @@ export interface WorldMapProps {
   id: string;
   data: Record<string, number>;
   graph: IWorldMap;
+  /**
+   * Offer a "Show data table" button with the map's data. Turned off when
+   * a country table in the same tab already shows it.
+   */
+  showTable?: boolean;
 }
 
 const VIEW_WIDTH = 800;
@@ -40,8 +46,9 @@ const COUNTRIES: Feature<Geometry>[] = (() => {
   });
 })();
 
-export const WorldMap = ({ id, data, graph }: WorldMapProps) => {
+export const WorldMap = ({ id, data, graph, showTable }: WorldMapProps) => {
   const { config } = useConfig();
+  const { t } = useIntl();
   const { locale } = config.settings;
   const [hover, setHover] = useState<{
     code: string;
@@ -119,10 +126,10 @@ export const WorldMap = ({ id, data, graph }: WorldMapProps) => {
           height: graph.options?.height || graphDefaults.world_map.height || ''
         }}
       >
-        {/* Decorative — accessible
-            data is rendered in the sibling WorldMapTable. An <svg><title>
-            shows as a native browser tooltip on hover and conflicts with the
-            custom country tooltip below. */}
+        {/* Decorative — the same data is shown in the tab's country
+            table, or in the data table below when there isn't one. An
+            <svg><title> shows as a native browser tooltip on hover and
+            conflicts with the custom country tooltip below. */}
         <svg
           viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
           preserveAspectRatio='xMidYMid meet'
@@ -157,7 +164,14 @@ export const WorldMap = ({ id, data, graph }: WorldMapProps) => {
           </div>
         )}
       </div>
-      <WorldMapTable id={id} data={data} graph={graph} />
+      {showTable && (
+        <DataTableDisclosure
+          id={id}
+          label={graph.title || t('graphs.world_map.table_label')}
+        >
+          <WorldMapTable id={id} data={data} graph={graph} />
+        </DataTableDisclosure>
+      )}
     </>
   );
 };

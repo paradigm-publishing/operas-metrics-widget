@@ -79,10 +79,23 @@ const loadCountryTable: Loader<ICountryTable> = ({ id, data, config }) => {
   };
 };
 
-const loadWorldMap: Loader<IWorldMap> = ({ id, data, graph }) => {
+const loadWorldMap: Loader<IWorldMap> = ({ id, data, graph, tab }) => {
   const res = mapWorldMapData(data);
+  // A country table in the same tab with the same scopes already lists the
+  // map's data, so only offer a table of our own when there isn't one.
+  const scopes = new Set(graph.scopes);
+  const hasCountryTable = tab.graphs
+    .flatMap(item => ('graphs' in item ? item.graphs : [item]))
+    .some(
+      item =>
+        item.type === 'country_table' &&
+        item.scopes?.length === scopes.size &&
+        item.scopes.every(scope => scopes.has(scope))
+    );
   return {
-    Component: <WorldMap id={id} data={res} graph={graph} />,
+    Component: (
+      <WorldMap id={id} data={res} graph={graph} showTable={!hasCountryTable} />
+    ),
     hasData: Object.keys(res).length > 0
   };
 };
