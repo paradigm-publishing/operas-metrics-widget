@@ -1,6 +1,6 @@
 {
   "name": "@paradigm-publishing/operas-metrics-widget",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "repository": "https://github.com/paradigm-publishing/operas-metrics-widget.git",
   "license": "MIT",
   "packageManager": "pnpm@11.9.0",
