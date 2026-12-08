@@ -4,11 +4,23 @@
 
 const NOTE_KEYWORDS = ['BREAKING CHANGE', 'BREAKING CHANGES'];
 
+// A breaking-change note is an upper-case footer token followed by a colon,
+// as Conventional Commits defines it. The parser's default pattern ignores
+// case and the colon, so body prose such as "breaking changes to the markup"
+// would otherwise release a major.
+const PARSER_OPTS = {
+  noteKeywords: NOTE_KEYWORDS,
+  notesPattern: keywords => new RegExp(`^(${keywords}):\\s*(.*)`)
+};
+
 // These scopes represent operational work rather than deployable runtime
 // changes, so they should never mint a semantic version on their own.
 const NON_RELEASING_SCOPES = ['docs*', 'ci*', 'release*'];
 
+// commit-analyzer only falls back to its default rules when no custom rule
+// matches, so breaking changes need their own rule.
 const RELEASE_RULES = [
+  { breaking: true, release: 'major' },
   { type: 'feat', release: 'minor' },
   { type: 'fix', release: 'patch' },
   { type: 'perf', release: 'patch' },
@@ -22,7 +34,7 @@ const plugins = [
     '@semantic-release/commit-analyzer',
     {
       preset: 'conventionalcommits',
-      parserOpts: { noteKeywords: NOTE_KEYWORDS },
+      parserOpts: PARSER_OPTS,
       releaseRules: RELEASE_RULES
     }
   ],
@@ -30,7 +42,7 @@ const plugins = [
     '@semantic-release/release-notes-generator',
     {
       preset: 'conventionalcommits',
-      parserOpts: { noteKeywords: NOTE_KEYWORDS }
+      parserOpts: PARSER_OPTS
     }
   ]
 ];
