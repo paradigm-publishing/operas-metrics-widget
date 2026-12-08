@@ -1,3 +1,9 @@
+## [3.0.1](https://github.com/paradigm-publishing/operas-metrics-widget/compare/v3.0.0...v3.0.1) (2026-12-08)
+
+### Bug Fixes
+
+* give table headers the host page's background colour ([#10](https://github.com/paradigm-publishing/operas-metrics-widget/issues/10)) ([c075f13](https://github.com/paradigm-publishing/operas-metrics-widget/commit/c075f13bfef8b8c49dec3e3e9c5f0d7dcb31c114))
+
 ## [3.0.0](https://github.com/paradigm-publishing/operas-metrics-widget/compare/v2.1.0...v3.0.0) (2026-12-08)
 
 ### ⚠ BREAKING CHANGES
