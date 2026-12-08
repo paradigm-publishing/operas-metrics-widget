@@ -31,3 +31,34 @@ const notes = await generateNotes(options, {
 if (!notes.includes(subject) || !notes.includes('2.0.6')) {
   throw new Error('Release notes must include the version and fix commits');
 }
+
+// A breaking change must release a major, whatever its type or scope
+const { analyzeCommits } = await import(
+  releaseRequire.resolve('@semantic-release/commit-analyzer')
+);
+const [, analyzerOptions] = releaseConfig.plugins.find(
+  ([name]) => name === '@semantic-release/commit-analyzer'
+);
+const expectedReleases = {
+  'feat!: drop a class': 'major',
+  'feat: drop a class\n\nBREAKING CHANGE: the class is gone': 'major',
+  'feat: add a graph': 'minor',
+  'fix: correct a total': 'patch',
+  'fix: keep the legend readable\n\nHosts see no\nbreaking changes to the markup.':
+    'patch',
+  'fix(ci): pin a preset': null
+};
+for (const [message, expected] of Object.entries(expectedReleases)) {
+  const release = await analyzeCommits(analyzerOptions, {
+    cwd: process.cwd(),
+    env: process.env,
+    options: {},
+    commits: [{ hash: '0', message }],
+    logger: { log: () => undefined }
+  });
+  if (release !== expected) {
+    throw new Error(
+      `"${message.split('\n')[0]}" releases ${release}, expected ${expected}`
+    );
+  }
+}
