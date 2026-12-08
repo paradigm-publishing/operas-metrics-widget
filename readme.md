@@ -441,7 +441,7 @@ This ensures that you always receive a good amount of data being visualised with
 
 | variable          | fallback  | description                                                                                         |
 | ----------------- | --------- | --------------------------------------------------------------------------------------------------- |
-| `--color-surface` | `#ffffff` | the background colour behind the graph, used for the gap between stacked bands when `background` is `'fill'` |
+| `--color-surface` | `#ffffff` | the background colour behind the graph, used for the gap between stacked bands when `background` is `'fill'`, and behind the sticky header of the “Show data table” table |
 
 In the event a graph only has one data point, an artificial `0` will _always_ be prefixed as an arbitrary data point to ensure something can be shown. This happens regardless of your `artificial_zero` config.
 
@@ -765,7 +765,7 @@ This is due to the fact that the `canvas`-based graphs do not inherit colours, b
 | `--color-world-map`      | `#dbe1f6` | see [Graph object](#graphs)                                                                                                                   |
 | `--color-world-map-dark` | `#899de2` | see [Graph object](#graphs)                                                                                                                   |
 | `--color-line-graph-x`   | built-in palette | see [Graph object](#graphs)                                                                                                            |
-| `--color-surface`        | `#ffffff` | see [Graph object](#graphs)                                                                                                                   |
+| `--color-surface`        | `#ffffff` | the host page’s background colour<br/>used behind the sticky headers of the country table and the data tables, and for the gap between stacked line graph bands (see [Graph object](#graphs))<br/><br/>set it whenever your page is not white: the table headers use your page’s text colour, so on a dark page without it they would show light text on a white band |
 
 Here is an example of how you would use the CSS variables:
 

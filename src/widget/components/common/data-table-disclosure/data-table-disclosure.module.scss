@@ -64,8 +64,7 @@
   :global(thead th) {
     position: sticky;
     inset-block-start: 0;
-    background-color: #fff;
-    color: #3c4043;
+    background-color: var(--color-surface, #fff);
     font-weight: 600;
     text-align: end;
     white-space: normal;
