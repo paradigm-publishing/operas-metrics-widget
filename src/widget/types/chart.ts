@@ -37,10 +37,6 @@ export interface ChartTooltipContext {
 
 export interface ChartLegendOptions {
   display: boolean;
-  labels?: {
-    boxWidth: number;
-    padding: number;
-  };
 }
 
 export interface ChartScaleTickOptions {
@@ -77,7 +73,7 @@ export interface ChartDatasetConfig extends Dataset {
   pointHitRadius: number;
   borderWidth: number;
   borderColor: string;
-  backgroundColor: string | CanvasGradient;
+  backgroundColor: string | CanvasGradient | CanvasPattern;
   fill: 'origin' | 'start' | 'end' | boolean;
 }
 

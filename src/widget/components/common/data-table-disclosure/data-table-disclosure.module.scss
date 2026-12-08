@@ -1,0 +1,84 @@
+.data-table-disclosure {
+  margin-block-start: 0.75em;
+}
+
+.data-table-toggle {
+  border: 1px solid var(--color-primary-dark, #506bd3);
+  background-color: transparent;
+  color: inherit;
+  border-radius: 0.4em;
+  padding: 0.4em 0.9em;
+  font: inherit;
+  font-size: smaller;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-primary-light, #edf0fb);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary-dark, #506bd3);
+    outline-offset: 2px;
+  }
+}
+
+.data-table-region {
+  margin-block-start: 0.75em;
+  max-block-size: 20em;
+  overflow: auto;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary-dark, #506bd3);
+    outline-offset: 2px;
+  }
+
+  :global(table) {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: smaller;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :global(caption) {
+    text-align: start;
+    font-weight: 600;
+    padding-block-end: 0.5em;
+  }
+
+  :global(th),
+  :global(td) {
+    padding: 0.4em 0.75em;
+    border-block-end: 1px solid #c3c3c3;
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  :global(th[scope="row"]) {
+    text-align: start;
+  }
+
+  :global(thead th) {
+    position: sticky;
+    inset-block-start: 0;
+    background-color: #fff;
+    color: #3c4043;
+    font-weight: 600;
+    text-align: end;
+    white-space: normal;
+    vertical-align: bottom;
+  }
+
+  :global(thead th:first-child) {
+    text-align: start;
+  }
+
+  :global(tfoot th),
+  :global(tfoot td) {
+    font-weight: 600;
+    border-block-end: 0;
+  }
+}

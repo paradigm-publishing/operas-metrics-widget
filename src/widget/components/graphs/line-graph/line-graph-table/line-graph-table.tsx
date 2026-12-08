@@ -2,7 +2,6 @@ import { useConfig } from '@/config';
 import { useIntl } from '@/i18n';
 import { formatNumber } from '@/utils';
 import type { LineGraphProps } from '../line-graph';
-import styles from './line-graph-table.module.scss';
 
 export const LineGraphTable: React.FC<LineGraphProps> = ({
   id,
@@ -15,8 +14,8 @@ export const LineGraphTable: React.FC<LineGraphProps> = ({
   const labelOccurrences = new Map<string, number>();
 
   return (
-    <table key={id} className={styles['line-graph-table']}>
-      <caption>{graph.title}</caption>
+    <table key={id}>
+      {graph.title && <caption>{graph.title}</caption>}
       <thead>
         <tr>
           <th scope='col'>{t('graphs.line_graph.date_label')}</th>

@@ -5,6 +5,10 @@ import styles from '../../line-graph.module.scss';
 interface TooltipElements {
   tooltipId: string;
   totalLabel: string;
+  /** Shown under the values while the keyboard drives the tooltip. */
+  keyboardHint: string | null;
+  /** CSS backgrounds for each series' swatch, by dataset index. */
+  swatches: string[];
 }
 
 /**
@@ -19,7 +23,7 @@ export const tooltipConfig = (
   config: Config,
   graph: LineGraph
 ) => {
-  const { tooltipId, totalLabel } = elements;
+  const { tooltipId, totalLabel, keyboardHint, swatches } = elements;
   const tooltipEl = document.getElementById(tooltipId);
   const tooltipModel = context.tooltip;
 
@@ -44,8 +48,9 @@ export const tooltipConfig = (
   // matching row can be highlighted. dataPoints arrive in dataset
   // declaration order (= bottom-to-top in the stack), so walking forward
   // accumulating values gives each band's [min, max] in data space.
+  // The keyboard has no cursor height, so no band is highlighted then.
   let activeDatasetIndex = -1;
-  if (graph.config?.stacked) {
+  if (graph.config?.stacked && !keyboardHint) {
     const valueAtCursor = context.chart.scales.y.getValueForPixel(
       tooltipModel.caretY
     );
@@ -93,10 +98,7 @@ export const tooltipConfig = (
 
     const swatch = document.createElement('span');
     swatch.className = styles['line-graph-tooltip-swatch'];
-    const color = dp.dataset.borderColor;
-    if (typeof color === 'string') {
-      swatch.style.background = color;
-    }
+    swatch.style.background = swatches[dp.datasetIndex];
     row.appendChild(swatch);
 
     const labelEl = document.createElement('span');
@@ -134,6 +136,13 @@ export const tooltipConfig = (
     totalRow.appendChild(valueEl);
 
     tooltipEl.appendChild(totalRow);
+  }
+
+  if (keyboardHint) {
+    const hintEl = document.createElement('div');
+    hintEl.className = styles['line-graph-tooltip-hint'];
+    hintEl.textContent = keyboardHint;
+    tooltipEl.appendChild(hintEl);
   }
 
   tooltipEl.style.opacity = '1';
