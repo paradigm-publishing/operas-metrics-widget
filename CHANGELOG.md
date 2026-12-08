@@ -1,3 +1,21 @@
+## [2.1.0](https://github.com/paradigm-publishing/operas-metrics-widget/compare/v2.0.7...v2.1.0) (2026-12-08)
+
+### ⚠ BREAKING CHANGES
+
+* `mw__country-table-item`, `-item-key` and
+`-item-value` are removed (cells are now `<th>`/`<td>` in
+`mw__country-table`). For `line` and `world_map`, `options.height`
+sizes the drawing area only and `maxHeight` is ignored. The legend is
+HTML above the chart. `fill` charts default to a 2px `--color-surface`
+gap instead of a 1px series-colour border, and line graphs no longer
+fall back to `--color-primary`.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+### Features
+
+* make line graphs, maps and country tables accessible (PLAT-3169) ([#8](https://github.com/paradigm-publishing/operas-metrics-widget/issues/8)) ([67bc6ae](https://github.com/paradigm-publishing/operas-metrics-widget/commit/67bc6aee312fb7e0139419598ef6cdf9f3cfc18c))
+
 ## [2.0.7](https://github.com/paradigm-publishing/operas-metrics-widget/compare/v2.0.6...v2.0.7) (2026-12-04)
 
 ### Bug Fixes
