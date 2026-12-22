@@ -1,7 +1,7 @@
 export interface HypothesisAPIResponse {
   created: string;
   document: {
-    title: string[];
+    title?: string[];
   };
   flagged: boolean;
   group: string;
