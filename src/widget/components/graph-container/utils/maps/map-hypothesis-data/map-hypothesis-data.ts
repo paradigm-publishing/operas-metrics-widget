@@ -7,56 +7,36 @@ export const mapHypothesisData = async (
   data: GraphData,
   config: Config
 ): Promise<HypothesisData[]> => {
-  const values: HypothesisData[] = [];
+  const ids = data.merged
+    .map(event => event.event_uri?.split('/').pop())
+    .filter(id => !!id);
 
-  await Promise.all(
-    data.merged.map(async event => {
-      const { event_uri } = event;
-
-      // Make sure the URI is valid
-      if (!event_uri) {
-        return;
-      }
-
-      // Get the ID from the URI
-      const id = event_uri.split('/').pop();
-
-      // Make sure the ID is valid
-      if (!id) {
-        return;
-      }
-
-      // Fetch the hypothesis data from the API
-      const res = await HTTPRequest<HypothesisAPIResponse>({
+  // Hypothesis answers 404 once an annotation is deleted or made private, so
+  // skip the ones that fail: a rejection here would leave the tab loading.
+  const responses = await Promise.allSettled(
+    ids.map(id =>
+      HTTPRequest<HypothesisAPIResponse>({
         method: 'GET',
-        url: `https://api.hypothes.is/api/annotations/${id}`
-      });
-
-      // Return the data in the correct format
-      values.push({
-        id,
-        date: new Date(res.created).toLocaleDateString(config.settings.locale, {
-          day: 'numeric',
-          month: 'short',
-          year: 'numeric'
-        }),
-        author:
-          res.user.split(':').length > 1 ? res.user.split(':')[1] : res.user,
-        summary: {
-          text: res.document.title[0],
-          link: res.links.html
-        }
-      });
-    })
+        url: `https://api.hypothes.is/api/annotations/${id}`,
+        noCache: true // a cached failure would come back as an empty success
+      })
+    )
   );
 
-  // Sort the data by date
-  values.sort((a, b) => {
-    const dateA = new Date(a.date).getTime();
-    const dateB = new Date(b.date).getTime();
-    return dateA > dateB ? -1 : 1;
-  });
-
-  // Return the data
-  return values;
+  return responses
+    .filter(response => response.status === 'fulfilled')
+    .map(response => response.value)
+    .sort((a, b) => Date.parse(b.created) - Date.parse(a.created))
+    .map(annotation => ({
+      id: annotation.id,
+      date: new Date(annotation.created).toLocaleDateString(
+        config.settings.locale,
+        { day: 'numeric', month: 'short', year: 'numeric' }
+      ),
+      author: annotation.user.split(':')[1] ?? annotation.user,
+      summary: {
+        text: annotation.document.title?.[0] ?? annotation.uri,
+        link: annotation.links.html
+      }
+    }));
 };
