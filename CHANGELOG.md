@@ -1,3 +1,9 @@
+## [3.0.2](https://github.com/paradigm-publishing/operas-metrics-widget/compare/v3.0.1...v3.0.2) (2026-12-22)
+
+### Bug Fixes
+
+* keep the annotations tab working when an annotation is deleted ([#11](https://github.com/paradigm-publishing/operas-metrics-widget/issues/11)) ([eecca6b](https://github.com/paradigm-publishing/operas-metrics-widget/commit/eecca6b9c4744d9aafd472077bfcdc16a4854a99))
+
 ## [3.0.1](https://github.com/paradigm-publishing/operas-metrics-widget/compare/v3.0.0...v3.0.1) (2026-12-08)
 
 ### Bug Fixes
