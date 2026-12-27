@@ -56,17 +56,19 @@ export const WorldMap = ({ id, data, graph, showTable }: WorldMapProps) => {
     y: number;
   } | null>(null);
 
-  const colors = useMemo(
-    () => ({
-      base:
-        getWidgetStyle(['color-world-map', 'color-primary'], config) ||
-        '#dbe1f6',
-      darker:
-        getWidgetStyle(['color-world-map-dark', 'color-secondary'], config) ||
-        '#899de2'
-    }),
-    [config]
-  );
+  const colors = useMemo(() => {
+    const base = getWidgetStyle(['color-world-map', 'color-primary'], config);
+    const darker = getWidgetStyle(
+      ['color-world-map-dark', 'color-secondary'],
+      config
+    );
+
+    return {
+      base: base || '#dbe1f6',
+      // The dark default only suits the default base: it can match a host's own colour
+      darker: darker || (base ? '#899de2' : '#243a8f')
+    };
+  }, [config]);
 
   const max = useMemo(
     () => Object.values(data).reduce((acc, v) => (v > acc ? v : acc), 0),
