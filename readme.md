@@ -485,7 +485,7 @@ To support styling, the widget will check the widget’s container element (the 
 | variable                 | fallback(s)                    | description                                                                                                                                                           |
 | ------------------------ | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--color-world-map`      | `--color-primary`, `#dbe1f6`   | the base colour of the map that all countries will be filled in as<br/>note that CSS colour keywords (eg. `red`, `blue`, …) may not work                              |
-| `--color-world-map-dark` | `--color-secondary`, `#899de2` | a darker hue of the primary map colour that will be used to represent a more popular data point<br/>note that CSS colour keywords (eg. `red`, `blue`, …) may not work |
+| `--color-world-map-dark` | `--color-secondary`, `#243a8f` | a darker hue of the primary map colour that will be used to represent a more popular data point<br/>set it whenever you set `--color-world-map` or `--color-primary`: the last fallback is then `#899de2`, which may not suit your colour<br/>note that CSS colour keywords (eg. `red`, `blue`, …) may not work |
 
 #### Hypothesis Table (`hypothesis_table`)
 
@@ -761,9 +761,9 @@ This is due to the fact that the `canvas`-based graphs do not inherit colours, b
 | `--color-primary`        | `#506cd3` | mainly used to set the colour of the navigation counts<br/>is also used as a backup by the world map, if a more specific variable is not present |
 | `--color-primary-light`  | `#edf0fb` | a lighter colour of your `--color-primary` variable<br/>mainly used as a background of the active navigation option                           |
 | `--color-primary-dark`   | `#506bd3` | a darker colour of your `--color-primary` variable<br/>mainly used as an outline of the active navigation option (when focused)               |
-| `--color-secondary`      | `#899de2` | optional secondary colour used as a fallback for the world map’s darker shading                                                              |
+| `--color-secondary`      | `#243a8f` | optional secondary colour used as a fallback for the world map’s darker shading                                                              |
 | `--color-world-map`      | `#dbe1f6` | see [Graph object](#graphs)                                                                                                                   |
-| `--color-world-map-dark` | `#899de2` | see [Graph object](#graphs)                                                                                                                   |
+| `--color-world-map-dark` | `#243a8f` | see [Graph object](#graphs)                                                                                                                   |
 | `--color-line-graph-x`   | built-in palette | see [Graph object](#graphs)                                                                                                            |
 | `--color-surface`        | `#ffffff` | the host page’s background colour<br/>used behind the sticky headers of the country table and the data tables, and for the gap between stacked line graph bands (see [Graph object](#graphs))<br/><br/>set it whenever your page is not white: the table headers use your page’s text colour, so on a dark page without it they would show light text on a white band |
 
@@ -774,9 +774,9 @@ Here is an example of how you would use the CSS variables:
   --color-primary: #506cd3; /* [1] */
   --color-primary-light: #edf0fb; /* [2] */
   --color-primary-dark: #506bd3; /* [3] */
-  --color-secondary: #899de2; /* [4] */
+  --color-secondary: #243a8f; /* [4] */
   --color-world-map: #dbe1f6; /* [5] */
-  --color-world-map-dark: #899de2; /* [6] */
+  --color-world-map-dark: #243a8f; /* [6] */
   --color-line-graph-1: #4b7094; /* [7] */
   --color-line-graph-2: #70944b; /* [8] */
   --color-line-graph-3: #944b70; /* [9] */
